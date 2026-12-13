@@ -1,11 +1,17 @@
 package com.educandoweb.course.entites;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 
@@ -22,6 +28,10 @@ public class User  implements Serializable{
 	private String phone;
 	private String password;
 	
+	
+	@JsonIgnore
+	@OneToMany(mappedBy = "clientUser")
+	private List<Order> orders = new ArrayList<>();
 	
 	public User() {
 		
@@ -82,6 +92,12 @@ public class User  implements Serializable{
 	public static long getSerialversionuid() {
 		return serialVersionUID;
 	}
+	
+	public List<Order> getOrders() {
+		return orders;
+	}
+
+	
 
 	
 	//hasCode and equals
@@ -101,6 +117,7 @@ public class User  implements Serializable{
 		return Objects.equals(email, other.email) && Objects.equals(id, other.id) && Objects.equals(name, other.name)
 				&& Objects.equals(password, other.password) && Objects.equals(phone, other.phone);
 	}
+
 	
 	
 	
