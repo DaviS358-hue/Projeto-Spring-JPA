@@ -1,6 +1,7 @@
 package com.educandoweb.course.config;
 
 
+import java.awt.List;
 import java.time.Instant;
 
 import java.util.Arrays;
@@ -12,10 +13,12 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
 import com.educandoweb.course.entites.Order;
+import com.educandoweb.course.entites.OrderItem;
 import com.educandoweb.course.entites.Product;
 import com.educandoweb.course.entites.User;
 import com.educandoweb.course.entites.enums.OrderStatus;
 import com.educandoweb.course.repositories.CategoryRepositories;
+import com.educandoweb.course.repositories.OrdemItemRepositories;
 import com.educandoweb.course.repositories.OrderRepositories;
 import com.educandoweb.course.repositories.ProductRepositories;
 import com.educandoweb.course.repositories.UserRepositories;
@@ -36,6 +39,8 @@ public class TestConfig implements  CommandLineRunner{
 	
 	@Autowired
 	private ProductRepositories productRepositories;
+	@Autowired
+	private OrdemItemRepositories  orderItem;
 	
 	@Override
 	public void run(String... args) throws Exception {
@@ -73,6 +78,13 @@ public class TestConfig implements  CommandLineRunner{
 		p5.getCategory().add(cat2);
 		
 		productRepositories.saveAll(Arrays.asList(p1,p2,p3,p4,p5));
+		
+		OrderItem oi1 = new OrderItem(o1, p1, 2, p1.getPriceDouble());
+		OrderItem oi2 = new OrderItem(o1, p3, 1, p3.getPriceDouble());
+		OrderItem oi3 = new OrderItem(o2, p3, 2, p3.getPriceDouble());
+		OrderItem oi4 = new OrderItem(o3, p5, 2, p5.getPriceDouble()); 
+		
+		this.orderItem.saveAll(Arrays.asList(oi1,oi2,oi3,oi4));
 	}
 	
 	

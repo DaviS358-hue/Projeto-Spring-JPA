@@ -1,8 +1,11 @@
 package com.educandoweb.course.entites;
 
+import java.io.ObjectInputStream.GetField;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 import org.hibernate.type.format.JsonDocumentItemType;
 import org.hibernate.type.format.StringJsonDocumentMarker;
@@ -16,6 +19,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import tools.jackson.databind.jsonFormatVisitors.JsonFormatTypes;
 
@@ -28,7 +32,6 @@ public class Order implements Serializable{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
-	
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "GMT")
 	private Instant momentInstant;
 	
@@ -37,6 +40,9 @@ public class Order implements Serializable{
 	@ManyToOne
 	@JoinColumn(name = "client_id")
 	private User clientUser;
+	
+	@OneToMany(mappedBy = "id.order")
+	private Set<OrderItem> items = new HashSet<>();
 	
 	public Order() {
 		
@@ -52,6 +58,10 @@ public class Order implements Serializable{
 	
 	
 	//get and Setters
+
+	public Set<OrderItem> getItems(){
+		return items;
+	}
 	public Long getId() {
 		return id;
 	}
