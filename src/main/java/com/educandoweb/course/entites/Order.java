@@ -7,6 +7,7 @@ import java.util.Objects;
 import org.hibernate.type.format.JsonDocumentItemType;
 import org.hibernate.type.format.StringJsonDocumentMarker;
 
+import com.educandoweb.course.entites.enums.OrderStatus;
 import com.fasterxml.jackson.annotation.JsonFormat;
 
 import jakarta.persistence.Entity;
@@ -31,6 +32,8 @@ public class Order implements Serializable{
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'", timezone = "GMT")
 	private Instant momentInstant;
 	
+	private Integer orderStatus;
+	
 	@ManyToOne
 	@JoinColumn(name = "client_id")
 	private User clientUser;
@@ -39,10 +42,11 @@ public class Order implements Serializable{
 		
 	}
 
-	public Order(Long id, Instant momentInstant, User clientUser) {
+	public Order(Long id, Instant momentInstant, User clientUser,OrderStatus orderStatus) {
 		this.id = id;
 		this.momentInstant = momentInstant;
 		this.clientUser = clientUser;
+		setOrderStatus(orderStatus);
 	}
 
 	
@@ -71,16 +75,22 @@ public class Order implements Serializable{
 	public void setClientUser(User clientUser) {
 		this.clientUser = clientUser;
 	}
+	
+	public OrderStatus getOrderStatus() {
+		return OrderStatus.valueOf(orderStatus);
+	}
 
-	
-	
-	
+	public void setOrderStatus(OrderStatus orderStatus) {
+		if(orderStatus != null) {
+			this.orderStatus = orderStatus.getCode();
+		}
+	}
+
 	//hashCode and equals
 	@Override
 	public int hashCode() {
 		return Objects.hash(id);
 	}
-
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
