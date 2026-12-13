@@ -5,6 +5,7 @@ import java.time.Instant;
 
 import java.util.Arrays;
 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
@@ -13,8 +14,10 @@ import org.springframework.context.annotation.Profile;
 import com.educandoweb.course.entites.Order;
 import com.educandoweb.course.entites.User;
 import com.educandoweb.course.entites.enums.OrderStatus;
+import com.educandoweb.course.repositories.CategoryRepositories;
 import com.educandoweb.course.repositories.OrderRepositories;
 import com.educandoweb.course.repositories.UserRepositories;
+import com.educandoweb.course.entites.Category;
 
 @Configuration
 @Profile("test")
@@ -25,6 +28,9 @@ public class TestConfig implements  CommandLineRunner{
 
 	@Autowired
 	private OrderRepositories orderRepositories;
+	
+	@Autowired
+	private CategoryRepositories categoryRepositories;
 	
 	@Override
 	public void run(String... args) throws Exception {
@@ -39,6 +45,11 @@ public class TestConfig implements  CommandLineRunner{
 		
 		this.orderRepositories.saveAll(Arrays.asList(o1,o2,o3));
 		
+		Category cat1 = new Category(null, "Electronics");
+		Category cat2 = new Category(null, "Books");
+		Category cat3 = new Category(null, "Computers"); 
+		
+		this.categoryRepositories.saveAll(Arrays.asList(cat1,cat2,cat3));
 	}
 	
 	
