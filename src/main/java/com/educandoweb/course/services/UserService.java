@@ -1,10 +1,13 @@
 package com.educandoweb.course.services;
 
+import java.util.EmptyStackException;
 import java.util.List;
 import java.util.Optional;
 
+import com.educandoweb.course.services.Exception.DataBaseException;
 import com.educandoweb.course.services.Exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 
 import com.educandoweb.course.entites.User;
@@ -30,7 +33,13 @@ public class UserService {
 	}
 
 	public void delete(Long id){
-		this.userRepositories.deleteById(id);
+		try{
+			this.userRepositories.deleteById(id);
+		}catch (EmptyStackException e){
+			throw new ResourceNotFoundException(id);
+		} catch (DataIntegrityViolationException e) {
+			throw new DataBaseException(e.getMessage());
+		}
 	}
 
 	public User update(Long id,User obj){
