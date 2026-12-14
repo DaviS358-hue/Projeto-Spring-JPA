@@ -69,7 +69,11 @@ public class OrderItem implements  Serializable{
 		this.priceDouble = priceDouble;
 	}
 	
-	
+
+	public Double getSubTotal(){
+		return priceDouble * quanInteger;
+	}
+
 	//hashCode and Equals
 	@Override
 	public int hashCode() {

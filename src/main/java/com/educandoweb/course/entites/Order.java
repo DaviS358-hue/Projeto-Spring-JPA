@@ -65,7 +65,6 @@ public class Order implements Serializable{
 	
 	
 	//get and Setters
-	
 	public Payment getPayment() {
 		return payment;
 	}
@@ -110,6 +109,16 @@ public class Order implements Serializable{
 			this.orderStatus = orderStatus.getCode();
 		}
 	}
+
+	public Double getTotal(){
+		double sum = 0.0;
+		for(OrderItem x : items){
+			sum += x.getSubTotal();
+		}
+
+		return sum;
+	}
+
 
 	//hashCode and equals
 	@Override
