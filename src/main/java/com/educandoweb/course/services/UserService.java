@@ -3,6 +3,7 @@ package com.educandoweb.course.services;
 import java.util.List;
 import java.util.Optional;
 
+import com.educandoweb.course.services.Exception.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -21,7 +22,7 @@ public class UserService {
 	
 	public User findById(Long id) {
 	 Optional<User> obj = 	this.userRepositories.findById(id);
-	 return obj.get();
+	 return obj.orElseThrow(() -> new ResourceNotFoundException(id));
 	}
 
 	public User inser(User obj){
