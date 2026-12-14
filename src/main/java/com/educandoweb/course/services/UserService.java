@@ -23,5 +23,9 @@ public class UserService {
 	 Optional<User> obj = 	this.userRepositories.findById(id);
 	 return obj.get();
 	}
+
+	public User inser(User obj){
+		return this.userRepositories.save(obj);
+	}
 	
 }
