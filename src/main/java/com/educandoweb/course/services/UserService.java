@@ -6,6 +6,7 @@ import java.util.Optional;
 
 import com.educandoweb.course.services.Exception.DataBaseException;
 import com.educandoweb.course.services.Exception.ResourceNotFoundException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
@@ -43,9 +44,13 @@ public class UserService {
 	}
 
 	public User update(Long id,User obj){
-		User entity = this.userRepositories.getReferenceById(id);
-		update(entity,obj);
-		 return this.userRepositories.save(entity);
+		try{
+			User entity = this.userRepositories.getReferenceById(id);
+			update(entity,obj);
+			return this.userRepositories.save(entity);
+		}catch (EntityNotFoundException e){
+			throw  new ResourceNotFoundException(e.getMessage());
+		}
 	}
 
 	private void update(User entity, User obj){
