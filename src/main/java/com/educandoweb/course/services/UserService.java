@@ -27,5 +27,9 @@ public class UserService {
 	public User inser(User obj){
 		return this.userRepositories.save(obj);
 	}
+
+	public void delete(Long id){
+		this.userRepositories.deleteById(id);
+	}
 	
 }
