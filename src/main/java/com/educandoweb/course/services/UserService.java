@@ -31,5 +31,17 @@ public class UserService {
 	public void delete(Long id){
 		this.userRepositories.deleteById(id);
 	}
+
+	public User update(Long id,User obj){
+		User entity = this.userRepositories.getReferenceById(id);
+		update(entity,obj);
+		 return this.userRepositories.save(entity);
+	}
+
+	private void update(User entity, User obj){
+		entity.setName(obj.getName());
+		entity.setEmail(obj.getEmail());
+		entity.setPhone(obj.getPhone());
+	}
 	
 }
